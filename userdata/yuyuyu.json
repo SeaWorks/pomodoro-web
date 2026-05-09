@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 8,
+  "owner": {
+    "id": "user-mow45hq6ijwz",
+    "username": "yuyuyu",
+    "dataKey": "yuyuyu",
+    "createdAt": "2026-05-08T05:39:12.752142Z"
+  },
+  "tasks": [
+    {
+      "id": "mov6c35i",
+      "name": "临平时尚产业",
+      "done": false,
+      "spentPomodoros": 0,
+      "spentMinutes": 0,
+      "createdAt": "2026-05-07T15:37:59Z",
+      "groupId": "group-e9a1b9e79bae",
+      "parentTaskId": null,
+      "order": 1
+    },
+    {
+      "id": "mow6omdiy5x",
+      "name": "长三角科创中心",
+      "done": false,
+      "spentPomodoros": 1,
+      "spentMinutes": 25,
+      "createdAt": "2026-05-08T08:35:30Z",
+      "groupId": "group-e9a1b9e79bae",
+      "parentTaskId": null,
+      "order": 2
+    },
+    {
+      "id": "mow6oqnq1gw",
+      "name": "项目开发",
+      "done": false,
+      "spentPomodoros": 0,
+      "spentMinutes": 0,
+      "createdAt": "2026-05-08T08:35:35Z",
+      "groupId": "group-e5bc80e58f91",
+      "parentTaskId": null,
+      "order": 3
+    },
+    {
+      "id": "mow6otctmh0",
+      "name": "skii开发",
+      "done": false,
+      "spentPomodoros": 0,
+      "spentMinutes": 0,
+      "createdAt": "2026-05-08T08:35:39Z",
+      "groupId": "group-e5bc80e58f91",
+      "parentTaskId": null,
+      "order": 4
+    },
+    {
+      "id": "mow6oyd8p30",
+      "name": "阿里云上线",
+      "done": false,
+      "spentPomodoros": 0,
+      "spentMinutes": 0,
+      "createdAt": "2026-05-08T08:35:45Z",
+      "groupId": "group-e5bc80e58f91",
+      "parentTaskId": "mow6otctmh0",
+      "order": 5
+    },
+    {
+      "id": "mow6rkmhut8",
+      "name": "智能体开发",
+      "done": false,
+      "spentPomodoros": 1,
+      "spentMinutes": 25,
+      "createdAt": "2026-05-08T08:37:47Z",
+      "groupId": "group-e9a1b9e79bae",
+      "parentTaskId": null,
+      "order": 6
+    },
+    {
+      "id": "mow7bqlh26m",
+      "name": "临平产城融合",
+      "done": false,
+      "spentPomodoros": 0,
+      "spentMinutes": 0,
+      "createdAt": "2026-05-08T08:53:28Z",
+      "groupId": "group-e9a1b9e79bae",
+      "parentTaskId": null,
+      "order": 7
+    },
+    {
+      "id": "mow7cpsb7yf",
+      "name": "临平融沪桥头堡汇报稿修改",
+      "done": false,
+      "spentPomodoros": 0,
+      "spentMinutes": 0,
+      "createdAt": "2026-05-08T08:54:14Z",
+      "groupId": "group-e9a1b9e79bae",
+      "parentTaskId": "mov6c35i",
+      "order": 8
+    },
+    {
+      "id": "mow7cvtsh29",
+      "name": "临平两新融合申报",
+      "done": true,
+      "spentPomodoros": 0,
+      "spentMinutes": 0,
+      "createdAt": "2026-05-08T08:54:22Z",
+      "groupId": "group-e9a1b9e79bae",
+      "parentTaskId": "mov6c35i",
+      "order": 9
+    },
+    {
+      "id": "mow7ddfdcde",
+      "name": "0504 明主任要求修改",
+      "done": false,
+      "spentPomodoros": 1,
+      "spentMinutes": 25,
+      "createdAt": "2026-05-08T08:54:45Z",
+      "groupId": "group-e9a1b9e79bae",
+      "parentTaskId": "mow6omdiy5x",
+      "order": 10
+    },
+    {
+      "id": "mowd2m9lmxn",
+      "name": "会议上 科技局的讲话",
+      "done": false,
+      "spentPomodoros": 0,
+      "spentMinutes": 0,
+      "createdAt": "2026-05-08T11:34:20Z",
+      "groupId": "group-e9a1b9e79bae",
+      "parentTaskId": "mow6omdiy5x",
+      "order": 11
+    }
+  ],
+  "groups": [
+    {
+      "id": "default",
+      "name": "默认分组",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "taskIds": []
+    },
+    {
+      "id": "group-e9a1b9e79bae",
+      "name": "项目",
+      "createdAt": "2026-05-08T05:39:12.751989Z",
+      "taskIds": [
+        "mov6c35i",
+        "mow6omdiy5x",
+        "mow6rkmhut8",
+        "mow7bqlh26m",
+        "mow7cpsb7yf",
+        "mow7cvtsh29",
+        "mow7ddfdcde",
+        "mowd2m9lmxn"
+      ]
+    },
+    {
+      "id": "group-e5bc80e58f91",
+      "name": "开发",
+      "createdAt": "2026-05-08T05:39:12.752061Z",
+      "taskIds": [
+        "mow6oqnq1gw",
+        "mow6otctmh0",
+        "mow6oyd8p30"
+      ]
+    }
+  ],
+  "currentGroupId": "default",
+  "ui": {
+    "showCompleted": true
+  },
+  "sessionLog": [],
+  "timer": {
+    "timerEndAt": null,
+    "duration": 1500,
+    "activeTaskId": null
+  },
+  "updatedAt": "2026-05-08T05:39:12.752147Z"
+}

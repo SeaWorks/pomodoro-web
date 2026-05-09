@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "users": [
+    {
+      "id": "user-demo01",
+      "username": "demo",
+      "dataKey": "demo",
+      "hash": "ddc320d1e71fc02cfc7a5c68364f74aee135210c62524b62a45260ffb02aa3c6",
+      "salt": "677e97188c3bfcc8321ffc67279ebafc",
+      "createdAt": "2026-05-07T00:00:00.000Z"
+    },
+    {
+      "id": "user-yuyuyu",
+      "username": "yuyuyu",
+      "dataKey": "yuyuyu",
+      "hash": "16924c74b7abe02a379aafd207a136108041442630305d11082e5bbbf40dca01",
+      "salt": "yuyuyu-seed-20260508",
+      "createdAt": "2026-05-08T07:32:00+08:00"
+    }
+  ]
+}

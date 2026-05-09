@@ -1,0 +1,11 @@
+{
+  "name": "学习番茄钟 V10",
+  "short_name": "番茄钟V10",
+  "start_url": "/pomodoro/",
+  "scope": "/pomodoro/",
+  "display": "standalone",
+  "background_color": "#fff7f2",
+  "theme_color": "#e07a3d",
+  "description": "账号系统·userdata隔离·V10",
+  "icons": []
+}

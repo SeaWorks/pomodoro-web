@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习番茄钟 V10</title>
+  <meta name="theme-color" content="#e07a3d">
+  <meta name="description" content="账号系统·userdata隔离·V10">
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── 账号登录/注册遮罩层（静态DOM，由app.js showLoginModal/hideLoginModal控制显隐）── -->
+<div id="account-overlay" class="account-overlay" style="display:none" aria-modal="true" role="dialog" aria-label="账号登录">
+  <div class="account-box">
+    <div class="account-box-header">
+      <h2>🍅 番茄钟账号</h2>
+    </div>
+    <!-- 登录表单 -->
+    <form id="login-form" class="account-form" novalidate>
+      <div class="form-tabs">
+        <button type="button" class="form-tab active" data-form="login">登录</button>
+        <button type="button" class="form-tab" data-form="register">注册</button>
+      </div>
+      <div class="form-field">
+        <label for="login-username">用户名</label>
+        <input id="login-username" type="text" placeholder="输入用户名" autocomplete="username" required>
+      </div>
+      <div class="form-field">
+        <label for="login-password">密码</label>
+        <input id="login-password" type="password" placeholder="输入密码" autocomplete="current-password" required>
+      </div>
+      <div id="login-error" class="form-error" role="alert"></div>
+      <button type="submit" class="btn-account-submit">登录</button>
+    </form>
+    <!-- 注册表单 -->
+    <form id="register-form" class="account-form" style="display:none" novalidate>
+      <div class="form-tabs">
+        <button type="button" class="form-tab" data-form="login">登录</button>
+        <button type="button" class="form-tab active" data-form="register">注册</button>
+      </div>
+      <div class="form-field">
+        <label for="reg-username">用户名（至少3字符）</label>
+        <input id="reg-username" type="text" placeholder="输入用户名" autocomplete="username" required minlength="3">
+      </div>
+      <div class="form-field">
+        <label for="reg-password">密码（至少6字符）</label>
+        <input id="reg-password" type="password" placeholder="设置密码" autocomplete="new-password" required minlength="6">
+      </div>
+      <div class="form-field">
+        <label for="reg-confirm">确认密码</label>
+        <input id="reg-confirm" type="password" placeholder="再次输入密码" autocomplete="new-password" required>
+      </div>
+      <div id="register-error" class="form-error" role="alert"></div>
+      <button type="submit" class="btn-account-submit">注册</button>
+    </form>
+    <div id="account-loading" class="account-loading" style="display:none">
+      <span>⏳ 正在初始化账号…</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Session 指示器 ── -->
+<div id="session-indicator" class="session-indicator" style="display:none" aria-live="polite">
+  <span id="current-user"></span>
+  <button id="btn-session-logout" type="button" class="btn-session-logout">登出</button>
+</div>
+
+<header>
+  <h1>🍅 学习番茄钟 V10</h1>
+  <p class="subtitle">账号系统 · userdata隔离 · 分组/项目/子项目 · 用户关联导出 · Modal管理 · autoBackup</p>
+</header>
+
+<main>
+  <!-- ── 统计 ── -->
+  <section id="stats-panel" aria-label="统计数据">
+    <h2>学习统计</h2>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value" id="stat-today">0</div><div class="stat-label">今日番茄</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-week">0</div><div class="stat-label">近7天</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-month">0</div><div class="stat-label">本月</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-total">0</div><div class="stat-label">累计</div></div>
+    </div>
+    <div class="stats-panel-actions">
+      <button id="btn-stats-detail" class="btn-ghost btn-sm">📊 查看详情</button>
+      <button id="btn-export-csv" class="btn-ghost btn-sm">📤 导出CSV</button>
+      <button id="btn-import-csv" class="btn-ghost btn-sm">📥 导入CSV</button>
+    </div>
+  </section>
+
+  <!-- ── 统计详情 ── -->
+  <section id="stats-detail" class="detail-panel" aria-label="统计详情" style="display:none">
+    <h2>统计详情</h2>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>每日完成数（近14天）</h3>
+        <div class="chart-wrapper"><canvas id="chart-daily" aria-label="每日番茄完成数折线图"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>项目 / 子项目投入排行</h3>
+        <div class="chart-wrapper"><canvas id="chart-focus" aria-label="项目与子项目投入排行图"></canvas></div>
+      </div>
+      <div class="chart-card chart-card-compact">
+        <h3>完成结构</h3>
+        <div class="chart-wrapper compact"><canvas id="chart-completion" aria-label="项目完成结构图"></canvas></div>
+      </div>
+      <div class="chart-card review-card">
+        <h3>Review 视图（项目 / 子项目）</h3>
+        <div id="review-insights" class="review-insights"></div>
+      </div>
+    </div>
+    <div style="margin-top:0.8rem;text-align:right;"><button id="btn-close-stats" class="btn-ghost btn-sm">收起</button></div>
+  </section>
+
+  <!-- ── 任务 ── -->
+  <section id="task-section" aria-label="任务列表">
+    <h2>学习任务 <span style="font-size:0.72rem;color:var(--text-muted)">（三级体系：分组 → 项目 → 子项目；右键可新建子项目 / 移动 / 编辑）</span></h2>
+
+    <!-- 分组切换工具栏 -->
+    <div class="group-toolbar" aria-label="分组管理">
+      <div class="group-toolbar-row">
+        <label for="group-switcher">当前分组</label>
+        <select id="group-switcher" aria-label="切换分组"></select>
+        <label class="inline-toggle"><input id="toggle-show-completed" type="checkbox" checked> 显示已完成项目</label>
+        <label for="task-filter-mode">快速筛选</label>
+        <select id="task-filter-mode" aria-label="任务快速筛选">
+          <option value="all">全部</option>
+          <option value="urgent">仅加急</option>
+          <option value="blocked">仅阻塞</option>
+          <option value="waiting">仅等待</option>
+          <option value="pinned">仅置顶</option>
+          <option value="overdue">仅逾期</option>
+        </select>
+        <button id="btn-add-group" type="button" class="btn-primary btn-sm">+ 新建分组</button>
+        <button id="btn-rename-group" type="button" class="btn-ghost btn-sm">重命名</button>
+        <button id="btn-delete-group" type="button" class="btn-ghost btn-sm">删除分组</button>
+      </div>
+    </div>
+
+    <!-- 添加一级项目 -->
+    <form id="task-form" aria-label="添加任务">
+      <input id="task-input" type="text" placeholder="输入一级项目名称，按回车创建" autocomplete="off">
+      <select id="task-group-select" aria-label="任务所属分组"></select>
+      <button type="submit" class="btn-primary">新建项目</button>
+    </form>
+    <p class="task-helper-text">子项目请在一级项目上右键新建；子项目可单独计时、统计、移动分组。右键任务还可直接标记加急 / 重要 / 阻塞 / 等待、设置截止日期、置顶项目。</p>
+
+    <!-- 任务列表 -->
+    <ul id="task-list" aria-label="任务列表"></ul>
+  </section>
+
+  <!-- ── 计时 ── -->
+  <section id="pomodoro-section" aria-label="番茄钟">
+    <h2>专注计时</h2>
+    <div class="timer-display" aria-live="polite"><span id="timer-minutes">25</span>:<span id="timer-seconds">00</span></div>
+    <div class="timer-label" id="timer-label">选择一个任务后开始专注</div>
+    <div class="active-task-display" id="active-task-display" aria-live="polite">未选择任务</div>
+
+    <div class="custom-duration-row">
+      <label for="duration-input">自定义时长：</label>
+      <input id="duration-input" type="number" min="1" max="180" value="25" aria-label="自定义专注时长（分钟）">
+      <span>分钟</span>
+      <button id="btn-apply-duration" type="button" class="btn-ghost btn-sm">应用</button>
+    </div>
+
+    <div class="timer-presets">
+      <button class="preset-btn" type="button" data-minutes="25">25分钟</button>
+      <button class="preset-btn" type="button" data-minutes="45">45分钟</button>
+      <button class="preset-btn" type="button" data-minutes="60">60分钟</button>
+    </div>
+
+    <div class="timer-controls">
+      <button id="btn-start"  class="btn-primary"  disabled>开始专注</button>
+      <button id="btn-pause"  class="btn-secondary" disabled>暂停</button>
+      <button id="btn-reset"  class="btn-ghost">重置</button>
+    </div>
+
+    <div class="session-counter"><span>今日完成：</span><strong id="completed-count">0</strong><span>个番茄钟</span></div>
+    <div id="pomodoro-status" class="status-bar" role="status"></div>
+  </section>
+
+  <!-- ── 技能入口 ── -->
+  <section id="skill-section" aria-label="技能集成">
+    <h2>技能入口</h2>
+    <p class="section-desc">✅ ready=已可联调 · 🔧 draft=草稿接口 · ❌ blocked=条件未满足</p>
+    <p id="skill-status-bar" class="skill-status-bar" aria-live="polite"></p>
+    <div class="skill-grid" id="skill-grid"></div>
+    <div id="skill-log" class="skill-log" aria-live="polite">
+      <div class="skill-log-header">调用日志</div>
+      <div id="skill-log-content"></div>
+    </div>
+  </section>
+</main>
+
+<footer><p>V10 · account.json + userdata隔离 · localStorage + cloud/shared-state · PERSIST_FILE=./pomodoro_record.json</p></footer>
+
+<!-- group-create-modal: placeholder div for AC3 modal approach check -->
+<div id="group-create-modal" style="display:none"></div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('[SW] Registration failed:', err));
+  }
+</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "users": [
+    {
+      "id": "user-demo01",
+      "username": "demo",
+      "dataKey": "demo",
+      "createdAt": "2026-05-07T00:00:00.000Z"
+    },
+    {
+      "id": "user-yuyuyu",
+      "username": "yuyuyu",
+      "dataKey": "yuyuyu",
+      "createdAt": "2026-05-08T07:32:00+08:00"
+    }
+  ]
+}

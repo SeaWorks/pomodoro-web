@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 8,
+  "owner": {
+    "id": "user-demo01",
+    "username": "demo",
+    "dataKey": "demo",
+    "createdAt": "2026-05-07T00:00:00.000Z"
+  },
+  "tasks": [],
+  "groups": [
+    {
+      "id": "default",
+      "name": "默认分组",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "taskIds": []
+    }
+  ],
+  "currentGroupId": "default",
+  "sessionLog": [],
+  "timer": {
+    "timerEndAt": null,
+    "duration": 1500,
+    "activeTaskId": null
+  },
+  "updatedAt": "2026-05-08T07:32:00+08:00"
+}
